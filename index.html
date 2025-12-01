@@ -1,0 +1,360 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>古代女性职业图鉴</title>
+    <style>
+		@font-face {
+		    font-family: 'MyFont';
+		    src: url('img/yezigongchangxiaoshitou.ttf') format('truetype');
+		}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+        }
+        
+        /* 首页 */
+        .home-page {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .first {
+            width: 100%;
+            height: 100%;
+            background-image: url('img/first.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        
+        .title-overlay {
+            position: absolute;
+            top: 15%;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            z-index: 10;
+        }
+        
+        .main-title {
+            font-family: 'MyFont', sans-serif;
+            font-size: 5rem;
+            color: seagreen;
+            text-shadow: 5px 5px 15px rgba(0, 0, 0, 0.9);
+            letter-spacing: 6px;
+            line-height: 1.1;
+            margin-bottom: 25px;
+        }
+        
+        .sub-title {
+            font-family: 'MyFont', sans-serif;
+            font-size: 2rem;  /* 48px */
+            color: rgba(255, 255, 255, 0.9);
+            text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.8);
+            letter-spacing: 3px;
+        }
+        .enter-btn {
+            position: absolute;
+            left: 50%;
+            top: 70%;
+            transform: translate(-50%, -50%);
+            width: 200px;
+            cursor: pointer;
+            z-index: 10;
+        }
+        
+        .enter-btn:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+		
+        .main-page {
+            display: none;
+            width: 100vw;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+        }
+        
+        .status-bar {
+            position: fixed;
+            top: 5%;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+            z-index: 100;
+        }
+        
+        .back-btn {
+            width: 110px;
+            height: 100px;
+            cursor: pointer;
+        }
+        
+        .icon-img {
+            width: 80px;
+            height: 80px;
+        }
+        
+        .icon-img2 {
+            width: 200px;
+            height: 160px;
+        }
+        
+        /* 长图区域 */
+        .long-image-container {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            overflow: hidden;
+        }
+        
+        .long-image-wrapper {
+            position: relative;
+            height: 100%;
+            transition: transform 0.5s ease-out;
+        }
+        
+        .long-image {
+            width: auto;
+            height: 100%;
+            display: block;
+        }
+        
+        .character-img {
+            position: absolute;
+            cursor: pointer;
+            z-index: 20;
+            transition: transform 0.3s;
+        }
+        #character1 {
+            left: 700px;
+            top: 700px;
+			height:200px;
+			width:100px;
+        }
+        
+        #character2 {
+            left: 1750px;
+            top: 700px;
+			height:200px;
+			width:100px;
+        }
+        
+        #character3 {
+            left: 2100px;
+            top: 700px;
+			height:200px;
+			width:110px;
+        }
+        
+        #character4 {
+            left: 2700px;
+            top: 700px;
+			height:250px;
+			width:350px;
+        }
+        .nav-btn {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 60px;
+            height: 60px;
+            cursor: pointer;
+            z-index: 50;
+        }
+        
+        .nav-btn.left {
+            left: 20px;
+        }
+        
+        .nav-btn.right {
+            right: 20px;
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-50%) scale(1.1);
+        }
+        
+        /* 弹窗 */
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 200;
+        }
+        
+        .popup-img {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            max-width: 90%;
+            max-height: 90%;
+        }
+        
+        .close-popup {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="home-page" id="homePage">
+        <div class="first"></div>
+        <div class="title-overlay">
+            <div class="main-title">一襟烟雨一生业</div>
+            <div class="sub-title">——古代女性职业速通</div>
+        </div>
+        <img class="enter-btn" src="img/enter.png" alt="进入" onclick="enterMainPage()">
+    </div>
+    
+    <div class="main-page" id="mainPage">
+        <div class="status-bar">
+            <img src="img/leave.png" class="back-btn" onclick="goBackHome()">
+            <img src="img/lab.png" class="icon-img">
+            <img src="img/bond.png" class="icon-img2">
+        </div>
+        
+        <div class="long-image-container">
+            <div class="long-image-wrapper" id="imageWrapper">
+                <img class="long-image" src="img/back.png" alt="长图" id="longImage">
+                <img id="character1" class="character-img" src="img/person1.png" alt="人物1" onclick="showPopup('img/Per1.png')">
+                <img id="character2" class="character-img" src="img/person2.png" alt="人物2" onclick="showPopup('img/Per2.png')">
+                <img id="character3" class="character-img" src="img/person3.png" alt="人物3" onclick="showPopup('img/Per3.png')">
+                <img id="character4" class="character-img" src="img/person5.png" alt="人物4" onclick="showPopup('img/Per5.png')">
+            </div>
+        </div>
+        <img class="nav-btn left" src="img/toleft.png" onclick="scrollImage('left')">
+        <img class="nav-btn right" src="img/toright.png" onclick="scrollImage('right')">
+        
+        <div class="popup" id="popup">
+            <button class="close-popup" onclick="closePopup()">×</button>
+            <img class="popup-img" id="popupImage" src="" alt="人物介绍">
+        </div>
+    </div>
+
+    <script>
+        let currentPosition = 0;
+        const scrollAmount = 400;
+        let minPosition = 0;
+        
+        function enterMainPage() {
+            document.getElementById('homePage').style.display = 'none';
+            document.getElementById('mainPage').style.display = 'block';
+            init();
+        }
+        
+        function goBackHome() {
+            document.getElementById('mainPage').style.display = 'none';
+            document.getElementById('homePage').style.display = 'block';
+            resetPosition();
+        }
+        
+        function init() {
+            const longImage = document.getElementById('longImage');
+            longImage.onload = function() {
+                calculateScrollRange();
+            };
+        }
+        
+        function calculateScrollRange() {
+            const imageWidth = document.getElementById('longImage').offsetWidth;
+            const containerWidth = document.querySelector('.long-image-container').offsetWidth;
+            minPosition = -(imageWidth - containerWidth);
+        }
+        
+        function scrollImage(direction) {
+            const wrapper = document.getElementById('imageWrapper');
+            const imageWidth = document.getElementById('longImage').offsetWidth;
+            const containerWidth = document.querySelector('.long-image-container').offsetWidth;
+            
+            minPosition = -(imageWidth - containerWidth);
+            
+            if (direction === 'left') {
+                currentPosition = Math.min(currentPosition + scrollAmount, 0);
+            } else {
+                currentPosition = Math.max(currentPosition - scrollAmount, minPosition);
+            }
+            
+            wrapper.style.transform = `translateX(${currentPosition}px)`;
+        }
+        
+        function resetPosition() {
+            currentPosition = 0;
+            document.getElementById('imageWrapper').style.transform = `translateX(0px)`;
+        }
+        
+        function showPopup(imageSrc) {
+            document.getElementById('popupImage').src = imageSrc;
+            document.getElementById('popup').style.display = 'block';
+        }
+        
+        function closePopup() {
+            document.getElementById('popup').style.display = 'none';
+        }
+        
+        let touchStartX = 0;
+        const longImageContainer = document.querySelector('.long-image-container');
+        
+        longImageContainer.addEventListener('touchstart', function(e) {
+            touchStartX = e.touches[0].clientX;
+        });
+        
+        longImageContainer.addEventListener('touchend', function(e) {
+            const touchEndX = e.changedTouches[0].clientX;
+            const diff = touchStartX - touchEndX;
+            
+            if (Math.abs(diff) > 50) {
+                if (diff > 0) {
+                    scrollImage('right');
+                } else {
+                    scrollImage('left');
+                }
+            }
+        });
+        
+        document.addEventListener('click', function(e) {
+            const popup = document.getElementById('popup');
+            if (e.target === popup) {
+                closePopup();
+            }
+        });
+        
+        window.addEventListener('resize', function() {
+            const longImage = document.getElementById('longImage');
+            if (longImage.complete) {
+                calculateScrollRange();
+            }
+        });
+    </script>
+</body>
+</html>
